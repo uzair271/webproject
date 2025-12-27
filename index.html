@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebApp - Home</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Theme initialization script (prevents FOUC) -->
+    <script>
+        (function() {
+            const THEME_KEY = 'webapp_theme';
+            const THEME_LIGHT = 'light';
+            const THEME_DARK = 'dark';
+            try {
+                const storedTheme = localStorage.getItem(THEME_KEY);
+                const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = storedTheme || (systemPrefersDark ? THEME_DARK : THEME_LIGHT);
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', THEME_LIGHT);
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="WebApp Logo" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">WebApp</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About Us</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+                <li class="nav-item"><a href="signin.html" class="nav-link">Sign In</a></li>
+                <li class="nav-item"><a href="signup.html" class="nav-link">Sign Up</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="hero-section">
+            <h1>Welcome to WebApp</h1>
+            <p>Your modern web application with full CRUD operations and interactive features</p>
+        </section>
+
+        <section class="features-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>CRUD Operations</h3>
+                    <p>Create, Read, Update, and Delete data with ease</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Search & Filter</h3>
+                    <p>Find what you need quickly with advanced search</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Dark Mode</h3>
+                    <p>Toggle between light and dark themes</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="data-section">
+            <h2 class="text-3xl font-bold mb-6 text-center">Manage Your Data</h2>
+            
+            <!-- Search and Add Button -->
+            <div class="data-controls mb-6 flex flex-col sm:flex-row gap-4">
+                <input type="text" id="searchInput" class="flex-1 px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" placeholder="Search by name or title...">
+                <button class="btn btn-primary px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors" id="addItemBtn">Add New Item</button>
+            </div>
+
+            <!-- Filters and Sort Section -->
+            <div class="filters-section mb-6 bg-gray-50 dark:bg-gray-900 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Filters & Sort</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-4">
+                    <!-- Category Filter -->
+                    <div>
+                        <label for="filterCategory" class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Category</label>
+                        <select id="filterCategory" class="w-full px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+                            <option value="all">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Books">Books</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div>
+                        <label for="filterPriceMin" class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Min Price</label>
+                        <input type="number" id="filterPriceMin" min="0" step="0.01" class="w-full px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" placeholder="Min">
+                    </div>
+
+                    <div>
+                        <label for="filterPriceMax" class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Max Price</label>
+                        <input type="number" id="filterPriceMax" min="0" step="0.01" class="w-full px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100" placeholder="Max">
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div>
+                        <label for="filterRating" class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Min Rating</label>
+                        <select id="filterRating" class="w-full px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+                            <option value="0">All Ratings</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="4.0">4.0+ Stars</option>
+                            <option value="3.5">3.5+ Stars</option>
+                            <option value="3.0">3.0+ Stars</option>
+                        </select>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div>
+                        <label for="sortBy" class="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">Sort By</label>
+                        <select id="sortBy" class="w-full px-3 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+                            <option value="none">No Sort</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating-high">Rating: High to Low</option>
+                            <option value="rating-low">Rating: Low to High</option>
+                            <option value="date-new">Recently Added</option>
+                            <option value="date-old">Oldest First</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button class="quick-filter-btn px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-sm transition-colors" data-filter="top-rated">Top Rated (4.5+)</button>
+                    <button class="quick-filter-btn px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm transition-colors" data-filter="recent">Recently Added</button>
+                    <button class="quick-filter-btn px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg text-sm transition-colors" data-filter="electronics">Electronics Only</button>
+                    <button class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors" id="clearFilters">Clear All Filters</button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be populated by JavaScript using Array.map() -->
+            </div>
+            <div id="emptyState" class="text-center py-12 text-gray-500 dark:text-gray-400 hidden">
+                <p class="text-xl">No items found</p>
+            </div>
+        </section>
+
+        <!-- Modal for Add/Edit -->
+        <div class="modal" id="itemModal">
+            <div class="modal-content bg-white dark:bg-gray-800">
+                <span class="close text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200" id="closeModal">&times;</span>
+                <h2 id="modalTitle" class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Add New Item</h2>
+                <form id="itemForm">
+                    <input type="hidden" id="itemId">
+                    <div class="form-group mb-4">
+                        <label for="itemName" class="block mb-2 font-semibold text-gray-700 dark:text-gray-300">Name/Title:</label>
+                        <input type="text" id="itemName" class="w-full px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="itemEmail" class="block mb-2 font-semibold text-gray-700 dark:text-gray-300">Email:</label>
+                        <input type="email" id="itemEmail" class="w-full px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="itemCategory" class="block mb-2 font-semibold text-gray-700 dark:text-gray-300">Category:</label>
+                        <select id="itemCategory" class="w-full px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required>
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Home & Kitchen">Home & Kitchen</option>
+                            <option value="Fashion">Fashion</option>
+                            <option value="Books">Books</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="form-group">
+                            <label for="itemPrice" class="block mb-2 font-semibold text-gray-700 dark:text-gray-300">Price ($):</label>
+                            <input type="number" id="itemPrice" min="0" step="0.01" class="w-full px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemRating" class="block mb-2 font-semibold text-gray-700 dark:text-gray-300">Rating:</label>
+                            <input type="number" id="itemRating" min="0" max="5" step="0.1" class="w-full px-4 py-2 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100" required>
+                        </div>
+                    </div>
+                    <div class="form-actions flex gap-3">
+                        <button type="submit" class="flex-1 px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors font-medium">Save</button>
+                        <button type="button" class="flex-1 px-6 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition-colors font-medium" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>WebApp</h3>
+                <p>Modern web application with full functionality</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 WebApp. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+    <script type="module">
+        // Initialize home page on index.html
+        import homePageManager from './src/pages/home/home.js';
+    </script>
+</body>
+</html>
+

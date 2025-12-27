@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebApp - About Us</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Theme initialization script (prevents FOUC) -->
+    <script>
+        (function() {
+            const THEME_KEY = 'webapp_theme';
+            const THEME_LIGHT = 'light';
+            const THEME_DARK = 'dark';
+            try {
+                const storedTheme = localStorage.getItem(THEME_KEY);
+                const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = storedTheme || (systemPrefersDark ? THEME_DARK : THEME_LIGHT);
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', THEME_LIGHT);
+            }
+        })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="WebApp Logo" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">WebApp</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link active">About Us</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></li>
+                <li class="nav-item"><a href="signin.html" class="nav-link">Sign In</a></li>
+                <li class="nav-item"><a href="signup.html" class="nav-link">Sign Up</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <h1>About Us</h1>
+            <p>Learn more about our mission and values</p>
+        </section>
+
+        <section class="content-section">
+            <article>
+                <h2>Our Mission</h2>
+                <p>We are dedicated to creating modern, user-friendly web applications that provide exceptional user experiences. Our platform combines cutting-edge technology with intuitive design to deliver solutions that matter.</p>
+            </article>
+
+            <article>
+                <h2>What We Do</h2>
+                <p>We specialize in building web applications with:</p>
+                <ul>
+                    <li>Full CRUD (Create, Read, Update, Delete) operations</li>
+                    <li>Advanced search and filtering capabilities</li>
+                    <li>Responsive design for all devices</li>
+                    <li>Dark and light mode themes</li>
+                    <li>Modular and maintainable code architecture</li>
+                </ul>
+            </article>
+
+            <article>
+                <h2>Our Values</h2>
+                <p>We believe in:</p>
+                <ul>
+                    <li>User-centric design</li>
+                    <li>Clean and semantic code</li>
+                    <li>Continuous improvement</li>
+                    <li>Accessibility for all users</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>WebApp</h3>
+                <p>Modern web application with full functionality</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 WebApp. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
+
